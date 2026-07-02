@@ -1,0 +1,12 @@
+{
+  "total_turns": 38,
+  "schema_pass_rate": 0.5789473684210527,
+  "clarification_pass_rate": 0.18421052631578946,
+  "recommendation_count_pass_rate": 0.0,
+  "urls_pass_rate": 0.0,
+  "end_flag_pass_rate": 0.39473684210526316,
+  "average_recall_at_10": 0.0,
+  "average_overall_score": 28.508684210526315,
+  "overall_score": 28.51,
+  "summary_message": "Evaluated 38 turns from sample conversations. Average overall score: 28.51%. Recall@10 average: 0.00."
+}

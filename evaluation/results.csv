@@ -1,0 +1,39 @@
+conversation,turn_number,user_snippet,expected_rec_count,actual_rec_count,expected_end_of_conversation,actual_end_of_conversation,schema_pass,clarification_pass,count_pass,urls_pass,recall_at_10,response_time,overall_score,notes
+C1.md,1,We need a solution for senior leadership.,0,0,False,False,True,True,,,,0.03363979991991073,100.0,
+C1.md,2,"The pool consists of CXOs, director-level postions; people with more than 15 yea",0,0,False,False,True,True,,,,0.006693299976177514,100.0,
+C1.md,3,Selection — comparing candidates against a leadership benchmark.,3,0,False,False,True,False,False,False,0.0,0.004248799988999963,33.33,
+C1.md,4,"Perfect, that's what we need.",3,0,True,False,True,False,False,False,0.0,0.004307499970309436,16.67,
+C10.md,1,"We run a graduate management trainee scheme. We need a full battery — cognitive,",3,0,False,False,True,False,False,False,0.0,0.006361600011587143,33.33,
+C10.md,2,But can you remove the OPQ32r and replace it with something shorter? Candidates ,0,0,False,False,True,True,,,,0.008146199979819357,100.0,
+C10.md,4,Drop the OPQ. Final list: Verify G+ and Graduate Scenarios.,2,0,True,False,True,False,False,False,0.0,0.008320900029502809,16.67,
+C2.md,1,I'm hiring a senior Rust engineer for high-performance networking infrastructure,0,0,False,False,True,True,,,,0.004646599991247058,100.0,
+C2.md,2,"Yes, go ahead. Should I also add a cognitive test for this level?",5,0,False,False,True,False,False,False,0.0,0.008189300075173378,33.33,
+C2.md,3,That works. Thanks.,5,0,True,False,True,False,False,False,0.0,0.005074299988336861,16.67,
+C3.md,1,"We're screening 500 entry-level contact centre agents. Inbound calls, customer s",0,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C3.md,2,English.,0,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C3.md,3,US.,4,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C3.md,4,Is the Contact Center Call Simulation different from the Customer Service Phone ,0,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C3.md,5,"Perfect — new simulation for volume, old solution for finalists. Confirmed.",4,,True,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C4.md,1,"Hiring graduate financial analysts — final-year students, no work experience. We",4,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C4.md,2,Good. Can you also add a situational judgement element — work-context decision m,5,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C4.md,3,"That covers it. Numerical + Graduate Scenarios as first filter, domain tests for",5,,True,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C5.md,1,"As part of our restructuring and annual talent audit, we need to re-skill our Sa",5,0,False,False,True,False,False,False,0.0,0.05321949999779463,33.33,
+C5.md,2,What’s the difference between OPQ and OPQ MQ Sales Report?,5,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C5.md,3,Clear. We’ll use OPQ for everyone and add MQ only where we want motivators in th,5,0,True,False,True,False,False,False,0.0,0.017020300030708313,16.67,
+C6.md,1,We're hiring plant operators for a chemical facility. Safety is absolute top pri,3,0,False,False,True,False,False,False,0.0,0.014639299944974482,33.33,
+C6.md,2,What's the difference between the DSI and the Safety & Dependability 8.0?,0,0,False,False,True,True,,,,0.017513299942947924,100.0,
+C6.md,3,We're industrial. The 8.0 bundle is the right fit. Confirmed.,2,0,True,False,True,False,False,False,0.0,0.027802599943242967,16.67,
+C7.md,1,We're hiring bilingual healthcare admin staff in South Texas — they handle patie,0,0,False,False,True,True,,,,0.013321599923074245,100.0,
+C7.md,2,They're functionally bilingual — English fluent for written work. Go with the hy,5,0,False,False,True,False,False,False,0.0,0.012055600062012672,33.33,
+C7.md,3,Are we legally required under HIPAA to test all staff who touch patient records?,0,0,False,False,True,True,,,,0.03205290006007999,100.0,
+C7.md,4,Understood. Keep the shortlist as-is.,5,0,True,False,True,False,False,False,0.0,0.029734999989159405,16.67,
+C8.md,1,I need to quickly screen admin assistants for Excel and Word daily.,3,0,False,False,True,False,False,False,0.0,0.011386199970729649,33.33,
+C8.md,2,"In that case, I am OK with adding a simulation - we want to capture the capabilt",5,0,False,False,True,False,False,False,0.0,0.03394219989422709,33.33,
+C8.md,3,That's good.,5,0,True,False,True,False,False,False,0.0,0.0299966000020504,16.67,
+C9.md,1,Here's the JD for an engineer we need to fill. Can you recommend an assessment b,0,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,2,Backend-leaning. Day-one priorities are Core Java and Spring; SQL is constant. A,0,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,3,Senior IC. They lead design on their own services but don't manage other enginee,6,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,4,Add AWS and Docker. Drop REST — the API design signal will already come through ,7,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,5,"On Java — they'd be working on existing services, not greenfield. Is the Advance",7,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,6,Do we really need Verify G+ on top of all the technical tests? Feels redundant.,7,,False,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
+C9.md,7,Keep Verify G+. Locking it in.,7,,True,,False,False,,,,,0.0,"HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)"
