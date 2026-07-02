@@ -9,7 +9,6 @@ chromadb
 google-generativeai
 python-dotenv
 pydantic
-requests
 orjson
 pytest
 sentence-transformers
