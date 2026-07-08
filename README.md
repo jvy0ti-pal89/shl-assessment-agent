@@ -9,9 +9,27 @@ pinned: false
 
 # SHL Assessment Agent
 
-An agentic Retrieval-Augmented Generation (RAG) system that recommends the most relevant SHL assessments from the official SHL product catalog through a conversational FastAPI API.
+An agentic Retrieval-Augmented Generation (RAG) system that recommends the most relevant SHL assessments from the official SHL Product Catalog through a conversational FastAPI API.
 
 The system understands hiring requirements, asks clarification questions when needed, updates recommendations as user requirements change, compares assessments using catalog information, and returns only verified SHL catalog URLs.
+
+---
+
+# 🚀 Live Demo
+
+### Hugging Face Space
+
+https://jyoti-90-shl-assessment-agent.hf.space
+
+### API Documentation (Swagger)
+
+https://jyoti-90-shl-assessment-agent.hf.space/docs
+
+### Health Endpoint
+
+https://jyoti-90-shl-assessment-agent.hf.space/health
+
+> If the Space is sleeping, the first request may take 20–60 seconds to start.
 
 ---
 
@@ -19,11 +37,12 @@ The system understands hiring requirements, asks clarification questions when ne
 
 - Conversational SHL assessment recommendation
 - Semantic search over the complete SHL catalog
-- Clarification for ambiguous requests
 - Multi-turn stateless conversations
+- Clarification for ambiguous requests
 - Recommendation refinement when requirements change
-- Assessment comparison using catalog data
-- Prompt injection and out-of-scope protection
+- Assessment comparison using catalog metadata
+- Prompt injection protection
+- Out-of-scope request handling
 - URL validation against the scraped SHL catalog
 - FastAPI REST API
 - Docker deployment on Hugging Face Spaces
@@ -62,8 +81,8 @@ The system understands hiring requirements, asks clarification questions when ne
                                             |
                                             v
                               +--------------------------+
-                              |      Retrieval Engine    |
-                              |   ChromaDB + Embeddings  |
+                              |   Retrieval Engine       |
+                              | ChromaDB + MiniLM        |
                               +-----------+--------------+
                                           |
                                           v
@@ -91,15 +110,16 @@ The system understands hiring requirements, asks clarification questions when ne
 | --------------- | -------------------------------------- |
 | Backend         | FastAPI                                |
 | Language        | Python                                 |
-| Vector Database | ChromaDB                               |
+| LLM             | Google Gemini                          |
 | Embedding Model | sentence-transformers/all-MiniLM-L6-v2 |
+| Vector Database | ChromaDB                               |
+| Retrieval       | LangChain Retriever                    |
 | Validation      | Pydantic v2                            |
 | Deployment      | Docker + Hugging Face Spaces           |
-| Retrieval       | Semantic Vector Search                 |
 
 ---
 
-# Project Workflow
+# Retrieval Pipeline
 
 ```
 User Query
@@ -118,16 +138,19 @@ Yes        No
 Ask User   Extract Constraints
                │
                ▼
-       Semantic Retrieval
+Generate Embedding
                │
                ▼
-      Rank SHL Assessments
+ChromaDB Semantic Search
                │
                ▼
-      Validate Catalog URLs
+Rank Retrieved Assessments
                │
                ▼
- Generate Final Recommendation
+Validate Catalog URLs
+               │
+               ▼
+Generate Grounded Response
 ```
 
 ---
@@ -183,7 +206,7 @@ Example response
       "test_type": null
     }
   ],
-  "end_of_conversation": true
+  "end_of_conversation": false
 }
 ```
 
@@ -203,7 +226,7 @@ Start the API
 uvicorn app.main:app --reload
 ```
 
-Interactive API
+Swagger Documentation
 
 ```
 http://127.0.0.1:8000/docs
@@ -213,36 +236,69 @@ http://127.0.0.1:8000/docs
 
 # Evaluation
 
-The agent was tested against conversational evaluation traces covering:
+The agent was evaluated using conversational transcripts covering:
 
 - Clarification behaviour
 - Recommendation quality
-- Mid-conversation refinement
+- Recommendation refinement
 - Assessment comparison
 - Prompt injection resistance
-- Out-of-scope requests
+- Out-of-scope handling
 - Schema validation
+- URL validation
+- Recall@10
+
+Run evaluation
+
+```bash
+python evaluation/evaluate.py
+```
+
+The evaluator automatically:
+
+- Parses sample conversations
+- Sends requests to the running API
+- Validates response schema
+- Computes Recall@10
+- Verifies recommendation count (1–10)
+- Validates SHL catalog URLs
+- Generates CSV and JSON reports
 
 ---
 
 # Repository Structure
 
-```
+```text
 app/
-    agent.py
-    main.py
-    models.py
+│── agent.py
+│── retriever.py
+│── prompts.py
+│── models.py
+│── main.py
 
-catalog/
-    shl_catalog.json
+data/
+│── catalog.json
+│── chroma_db/
 
 evaluation/
-    evaluate.py
+│── evaluate.py
+│── sample_conversations.zip
 
 requirements.txt
 Dockerfile
 README.md
 ```
+
+---
+
+# Safety Features
+
+- Prompt injection detection
+- Out-of-scope request rejection
+- Catalog-grounded recommendations
+- URL verification
+- Hallucination prevention
+- Structured response validation
 
 ---
 
@@ -252,8 +308,8 @@ README.md
 - Stateless conversational API
 - Catalog-grounded recommendations
 - Verified SHL URLs only
-- Guardrails against hallucinated links
-- Modular architecture for retrieval, ranking and response generation
+- Modular retrieval and ranking pipeline
+- Easily extensible architecture
 
 ---
 
@@ -261,8 +317,14 @@ README.md
 
 The application is containerized using Docker and deployed on Hugging Face Spaces.
 
+Production URL
+
+```
+https://jyoti-90-shl-assessment-agent.hf.space
 ```
 
 ---
 
-```
+# License
+
+This project was developed as part of the SHL AI Engineer Assessment.
